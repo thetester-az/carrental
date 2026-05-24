@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+}
+
+:root {
+  --background: #F8F9FA;
+  --foreground: #1a1a2e;
+  --card: #ffffff;
+  --nav-bg: #0f1117;
+  --brand-blue: #4A90D9;
+  --brand-blue-light: #6CB4F5;
+  --brand-blue-dark: #2563EB;
+  --accent-green: #22c55e;
+  --accent-red: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Date/time input styling */
+input[type="date"],
+input[type="time"] {
+  color-scheme: light;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+/* Smooth transitions */
+.transition-all {
+  transition: all 0.2s ease;
+}
+
+/* Card hover effect */
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+/* Color swatch active ring */
+.color-swatch.active {
+  ring: 2px solid;
+  ring-offset: 2px;
+}
+
+/* Nav link active */
+.nav-link {
+  position: relative;
+  transition: color 0.2s ease;
+}
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--brand-blue-light);
+  border-radius: 1px;
+}
+
+/* Gradient car card background */
+.car-card-gradient {
+  background: linear-gradient(135deg, #fff5f5 0%, #ffeaea 30%, #fff0f0 60%, #fafafa 100%);
+}
+
+/* Spec card subtle gradient */
+.spec-card {
+  background: linear-gradient(145deg, #ffffff, #f8f9ff);
+}
+
+/* Reserve button animation */
+@keyframes pulse-blue {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(74, 144, 217, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(74, 144, 217, 0); }
+}
+.reserve-btn-active {
+  animation: pulse-blue 2s infinite;
+}
+
+/* Star rating */
+.star-filled { color: #f59e0b; }
+.star-empty { color: #d1d5db; }
+
+/* Status badges */
+.badge-excellent {
+  color: #16a34a;
+  background: #dcfce7;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Repair list items */
+.repair-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand-blue);
+  flex-shrink: 0;
+  margin-top: 6px;
+}
